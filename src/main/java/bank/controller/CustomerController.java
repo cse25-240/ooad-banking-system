@@ -45,7 +45,7 @@ public class CustomerController {
    session.requireStaff();
    requireNewIdentity(omang);
    try{
-    Customer customer = new individualCustomer(newId(),surname, phone, address, firstName, omang);
+    Customer customer = new individualCustomer(newId(), address, phone, firstName, surname, omang);
     customers.save(customer);
     return Mappers.toSummary(customer);
    } catch (IllegalArgumentException e) {
@@ -57,7 +57,7 @@ public class CustomerController {
     session.requireStaff();
     requireNewIdentity(registrationNumber);
     try {
-        Customer customer = new companyCustomer(newId(), phoneNumber, address, companyName, registrationNumber, contactOfiicer);
+        Customer customer = new companyCustomer(newId(), address, phoneNumber, companyName, registrationNumber, contactOfiicer);
         customers.save(customer);
         return Mappers.toSummary(customer);
     } catch (IllegalArgumentException e) {
